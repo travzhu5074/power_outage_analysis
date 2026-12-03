@@ -41,10 +41,10 @@ I combined them into `OUTAGE.START` and similarly created
 `OUTAGE.RESTORATION`. This allowed me to compare timestamps and inspect
 whether restoration occurred before an outage began.
 
-I found no duplicate records, duplicate observation IDs, negative
+There were no duplicate records, duplicate observation IDs, negative
 durations, or restoration timestamps preceding their start timestamps.
 
-There were 78 recorded zero durations. I retained them because there
+However, I found 78 recorded zero durations. I retained them because there
 was insufficient evidence to classify them as missing or erroneous.
 The inspected zero-duration records also had matching start and
 restoration timestamps, although this does not establish that the
@@ -53,10 +53,7 @@ exclude intentional-attack records, which account for 71 of the 78 zeros,
 and increase the calculated mean durations.
 
 I retained missing values in the main dataset to preserve records for
-analyses that do not require those measurements and to investigate
-missingness. For duration comparisons, I excluded records missing
-duration or cause. For the customer-impact comparison, I excluded records
-missing duration or customers affected.
+analyses that do not require those measurements. For duration comparisons, I excluded records missing duration or cause. For the customer-impact comparison, I excluded records missing duration or customers affected.
 
 I created `DURATION.HOURS` by dividing the recorded duration in minutes
 by 60. For plots, I used `log1p`, or log(1 + value), to display widely
@@ -84,10 +81,9 @@ to relevant columns.
   title="Distribution of recorded outage durations"
 ></iframe>
 
-Recorded durations are strongly right-skewed: the mean is approximately
-43.76 hours, compared with a median of 11.68 hours. A relatively small
-number of very long events pull the mean upward, so the logarithmic
-scale helps display the distribution.
+The histogram shows a large peak at zero or very short recorded
+durations, with another broad concentration at longer durations.
+As the data is very heavily skewed, a log transformation was appropriate in this occasion.
 
 ### Outage Duration by Cause
 
@@ -99,11 +95,10 @@ scale helps display the distribution.
   title="Outage duration by cause category"
 ></iframe>
 
-Duration varies across causes: severe-weather outages have a median
-recorded duration of 41 hours, compared with approximately 0.93 hours
-for intentional attacks. Fuel supply emergencies have an even higher
-median of 66 hours, showing that severe weather is not the longest-lasting
-category in every comparison.
+Severe weather outages generally last longer than outages in most other
+categories, with a median of 41 hours. Fuel supply emergencies have the
+highest median at 66 hours, while intentional attacks and islanding
+typically have much shorter recorded durations.
 
 ### Outage Duration and Customers Affected
 
@@ -115,8 +110,11 @@ category in every comparison.
   title="Outage duration versus number of customers affected"
 ></iframe>
 
-[ADD A 1–2 SENTENCE INTERPRETATION OF THE PATTERN IN YOUR SCATTERPLOT.
-BOTH AXES SHOW LOG(1 + VALUE).]
+Among records with positive customer counts, outages affecting more
+customers tend to have longer durations, although durations vary widely.
+The vertical band at zero represents records reporting zero customers
+affected; these span a wide range of durations and should be interpreted
+cautiously.
 
 ### Duration Summary by Cause
 
@@ -137,7 +135,7 @@ Fuel supply emergencies have the highest mean and median recorded
 durations, followed by severe weather. Means exceed medians in every
 category, indicating that unusually long events influence the averages.
 
-Reporting completeness also differs across causes: 13 of 51 fuel supply
+Reporting completeness also differs across causes as 13 of 51 fuel supply
 emergencies have missing durations, compared with 19 of 763 severe-weather
 events. These differences matter because the duration summaries exclude
 missing measurements.
