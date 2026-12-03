@@ -30,7 +30,117 @@ Relevant columns:
 
 ## Data Cleaning and Exploratory Data Analysis
 
+### Data Cleaning
 
+The original Excel file includes introductory information and a units
+row above the observations. I skipped these rows when loading the data
+and removed the unused `variables` column.
+
+The dataset records outage start dates and times in separate columns.
+I combined them into `OUTAGE.START` and similarly created
+`OUTAGE.RESTORATION`. This allowed me to compare timestamps and inspect
+whether restoration occurred before an outage began.
+
+I found no duplicate records, duplicate observation IDs, negative
+durations, or restoration timestamps preceding their start timestamps.
+
+There were 78 recorded zero durations. I retained them because there
+was insufficient evidence to classify them as missing or erroneous.
+The inspected zero-duration records also had matching start and
+restoration timestamps, although this does not establish that the
+reported durations are accurate. Removing zeros would disproportionately
+exclude intentional-attack records, which account for 71 of the 78 zeros,
+and increase the calculated mean durations.
+
+I retained missing values in the main dataset to preserve records for
+analyses that do not require those measurements and to investigate
+missingness. For duration comparisons, I excluded records missing
+duration or cause. For the customer-impact comparison, I excluded records
+missing duration or customers affected.
+
+I created `DURATION.HOURS` by dividing the recorded duration in minutes
+by 60. For plots, I used `log1p`, or log(1 + value), to display widely
+varying values while retaining zeros. The hypothesis test uses
+untransformed durations in hours.
+
+The following table shows the first five cleaned records, restricted
+to relevant columns.
+
+| U.S._STATE   | CAUSE.CATEGORY     | OUTAGE.START        | OUTAGE.RESTORATION   |   DURATION.HOURS |
+|:-------------|:-------------------|:--------------------|:---------------------|-----------------:|
+| Minnesota    | severe weather     | 2011-07-01 17:00:00 | 2011-07-03 20:00:00  |            51.00 |
+| Minnesota    | intentional attack | 2014-05-11 18:38:00 | 2014-05-11 18:39:00  |             0.02 |
+| Minnesota    | severe weather     | 2010-10-26 20:00:00 | 2010-10-28 22:00:00  |            50.00 |
+| Minnesota    | severe weather     | 2012-06-19 04:30:00 | 2012-06-20 23:00:00  |            42.50 |
+| Minnesota    | severe weather     | 2015-07-18 02:00:00 | 2015-07-19 07:00:00  |            29.00 |
+
+### Distribution of Outage Duration
+
+<iframe
+  src="assets/duration-distribution.html"
+  width="100%"
+  height="550"
+  frameborder="0"
+  title="Distribution of recorded outage durations"
+></iframe>
+
+Recorded durations are strongly right-skewed: the mean is approximately
+43.76 hours, compared with a median of 11.68 hours. A relatively small
+number of very long events pull the mean upward, so the logarithmic
+scale helps display the distribution.
+
+### Outage Duration by Cause
+
+<iframe
+  src="assets/duration-by-cause.html"
+  width="100%"
+  height="650"
+  frameborder="0"
+  title="Outage duration by cause category"
+></iframe>
+
+Duration varies across causes: severe-weather outages have a median
+recorded duration of 41 hours, compared with approximately 0.93 hours
+for intentional attacks. Fuel supply emergencies have an even higher
+median of 66 hours, showing that severe weather is not the longest-lasting
+category in every comparison.
+
+### Outage Duration and Customers Affected
+
+<iframe
+  src="assets/duration-vs-customers.html"
+  width="100%"
+  height="550"
+  frameborder="0"
+  title="Outage duration versus number of customers affected"
+></iframe>
+
+[ADD A 1–2 SENTENCE INTERPRETATION OF THE PATTERN IN YOUR SCATTERPLOT.
+BOTH AXES SHOW LOG(1 + VALUE).]
+
+### Duration Summary by Cause
+
+The following table groups records by cause. Mean and median durations
+are calculated using observed durations, including recorded zeros.
+
+| CAUSE.CATEGORY                |   total_records |   observed_durations |   mean_hours |   median_hours |   missing_durations |
+|:------------------------------|----------------:|---------------------:|-------------:|---------------:|--------------------:|
+| fuel supply emergency         |           51.00 |                38.00 |       224.73 |          66.00 |               13.00 |
+| severe weather                |          763.00 |               744.00 |        64.73 |          41.00 |               19.00 |
+| public appeal                 |           69.00 |                69.00 |        24.47 |           7.58 |                0.00 |
+| equipment failure             |           60.00 |                55.00 |        30.28 |           3.68 |                5.00 |
+| system operability disruption |          127.00 |               123.00 |        12.15 |           3.58 |                4.00 |
+| islanding                     |           46.00 |                44.00 |         3.34 |           1.29 |                2.00 |
+| intentional attack            |          418.00 |               403.00 |         7.17 |           0.93 |               15.00 |
+
+Fuel supply emergencies have the highest mean and median recorded
+durations, followed by severe weather. Means exceed medians in every
+category, indicating that unusually long events influence the averages.
+
+Reporting completeness also differs across causes: 13 of 51 fuel supply
+emergencies have missing durations, compared with 19 of 763 severe-weather
+events. These differences matter because the duration summaries exclude
+missing measurements.
 
 ## Assessment of Missingness
 ## Hypothesis Testing
