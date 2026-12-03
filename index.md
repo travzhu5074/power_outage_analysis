@@ -141,6 +141,47 @@ events. These differences matter because the duration summaries exclude
 missing measurements.
 
 ## Assessment of Missingness
+
+### NMAR Analysis
+
+I believe `OUTAGE.DURATION` could be Not Missing at Random. Longer outages may still be unresolved when a report is submitted, making their durations more likely to be missing. Under this explanation, missingness depends on the unobserved duration itself.
+
+To investigate this possibility, I would obtain reporting deadlines, whether outages were ongoing when reported, and whether follow-up reports were collected. If these observed factors explain the missingness rather than duration itself, Missing at Random would be a more appropriate explanation.
+
+### Missingness Dependency
+
+Of the 1,534 outage records, 58 have missing durations. I tested whether
+duration missingness depends on cause category and month.
+
+For each test, the null hypothesis was that the comparison variable
+has the same distribution among records with missing and observed
+durations. The alternative was that these distributions differ.
+I measured the difference using total variation distance (TVD), with
+larger values indicating greater differences.
+
+I shuffled the duration-missingness labels 10,000 times and used a
+significance level of 0.05. Records missing the comparison variable
+were excluded from that test.
+
+| Comparison variable | Observed TVD | P-value | Conclusion |
+|---|---:|---:|---|
+| Cause category | 0.2520 | 0.0012 | Reject the null |
+| Month | 0.2227 | 0.2221 | Fail to reject the null |
+
+The cause-category test provides evidence that duration missingness
+depends on outage cause. Consequently, comparisons of recorded
+durations may not fully represent outages whose durations are missing.
+
+The month test did not provide sufficient evidence that duration
+missingness depends on month. However, this does not establish independence
+or rule out the NMAR explanation above.
+
+<iframe src="assets/missingness-cause.html" width="100%" height="550" frameborder="0" title="Permutation test of duration missingness and outage cause"></iframe>
+
+The observed TVD lies toward the upper end of the permutation
+distribution, indicating that the difference in cause distributions
+is unlikely under the null hypothesis.
+
 ## Hypothesis Testing
 ## Framing a Prediction Problem
 ## Baseline Model
