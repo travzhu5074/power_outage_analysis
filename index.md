@@ -29,6 +29,9 @@ Relevant columns:
 | `CUSTOMERS.AFFECTED` | Reported number of customers affected by the outage. |
 
 ## Data Cleaning and Exploratory Data Analysis
+
+
+
 ## Assessment of Missingness
 ## Hypothesis Testing
 ## Framing a Prediction Problem
