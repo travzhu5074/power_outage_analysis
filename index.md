@@ -225,6 +225,108 @@ durations. This does not establish causation, and cause-dependent
 missingness may limit how well this conclusion extends to all outages.
 
 ## Framing a Prediction Problem
+
+I will look to predict the duration of a major power outage in minutes. This is a regression problem as the response variable, `OUTAGE.DURATION`,
+is numerical. Estimating outage duration could help utilities plan
+their response and communicate restoration expectations.
+
+The time of prediction is shortly after an outage is reported and
+its broad cause is identified. The baseline model uses cause category,
+state, month, and climate region, which would be available at that
+time. The final model also uses transformed total customer counts
+and rural population density, assuming these contextual measurements
+are available from existing records before the outage.
+
+Restoration timestamps and any features calculated from the completed outage's duration won't be used since they would not have be known
+at prediction time. Records with missing response values are
+also excluded from model training and evaluation.
+
+My primary evaluation metric is root mean squared error,
+measured in minutes. I chose RMSE over mean absolute error because it penalizes large prediction errors more heavily, reflecting
+the potential consequences of substantially misestimating restoration
+time. I also report MAE to describe average absolute prediction error,
+which is less influenced by exceptionally long outages.
+
 ## Baseline Model
+
+My baseline is a decision tree regressor with a maximum depth of 3
+and a minimum of 10 training observations per leaf.
+
+The model uses four features:
+
+| Feature | Type | Processing |
+|---|---|---|
+| `CAUSE.CATEGORY` | Nominal | Most-frequent imputation and one-hot encoding |
+| `U.S._STATE` | Nominal | Most-frequent imputation and one-hot encoding |
+| `CLIMATE.REGION` | Nominal | Most-frequent imputation and one-hot encoding |
+| `MONTH` | Ordinal | Median imputation; retained as integers 1–12 |
+
+There are three nominal features and one ordinal feature, with no
+quantitative measurements. Month represents an ordered position in
+the year, although this encoding does not capture its cyclical nature.
+One-hot encoding creates a separate indicator column for each category
+without imposing an ordering.
+
+All preprocessing and the decision tree are combined in a single
+Pipeline. I split the data into 75% training and 25%
+testing using a random seed of 42. Imputation values and encodings
+are learned using only the training data.
+
+| Test metric | Result |
+|---|---:|
+| RMSE | 6,826.67 minutes |
+| MAE | 2,544.82 minutes |
+
+The baseline performs better than predicting the training-set mean
+for every outage, which produces a test RMSE of 7,610.25 minutes.
+However, I would not consider it sufficiently accurate for practical
+restoration estimates: its MAE corresponds to approximately 42.41
+hours. The substantially higher RMSE suggests that some outages
+produce particularly large prediction errors.
+
 ## Final Model
+
+I retained the baseline features and added two engineered features:
+
+- **Log total customers:** `log(1 + TOTAL.CUSTOMERS)` represents
+  the size of the state's electricity customer base. A larger customer
+  base may be associated with more extensive infrastructure and
+  different restoration resources, providing context for outage duration.
+  This measures total customers, not customers affected by the outage.
+- **Log rural population density:** `log(1 + POPDEN_RURAL)` describes
+  how concentrated the rural population is. Less densely populated
+  areas may require repair crews to travel farther between damaged locations,
+  potentially increasing restoration time.
+
+Both features provide geographic and infrastructure context that the
+baseline does not directly measure. The logarithms compress their
+scales and preserve zeros. 
+
+I used a decision tree regressor, combining feature engineering,
+imputation, categorical encoding, and regression in one Pipeline.
+
+I then selected hyperparameters using GridSearchCV with five-fold
+cross-validation on the training set, minimizing mean validation RMSE.
+
+Hyperparameters searched:
+
+- `max_depth`: 2, 3, 4, 5, 7, 10, and unrestricted.
+- `min_samples_leaf`: 5, 10, 20, and 40.
+
+The final selected configuration used **maximum depth 2** and
+**minimum leaf size 10**, with a mean cross-validation RMSE of
+**4,670.91 minutes**.
+
+The selected pipeline was refit on the full training set and evaluated
+on the same test observations as the baseline.
+
+| Model | Test RMSE (minutes) | Test MAE (minutes) |
+|---|---:|---:|
+| Baseline decision tree | 6,826.67 | 2,544.82 |
+| Final decision tree | 6,790.48 | 2,567.49 |
+
+The final model reduced test RMSE by **36.18 minutes (0.53%)**, though MAE increased by **22.68 minutes**, showing that the improvement
+was limited to the primary metric. Since test results informed
+earlier revisions, this improvement should be interpreted cautiously.
+
 ## Fairness Analysis
