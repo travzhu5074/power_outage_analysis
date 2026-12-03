@@ -1,0 +1,8 @@
+title: "Lights Out"
+description: "An analysis of major US power outages by Travis Zhu"
+
+remote_theme: pages-themes/cayman@v0.2.0
+plugins:
+  - jekyll-remote-theme
+
+show_downloads: false
