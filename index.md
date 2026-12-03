@@ -183,6 +183,47 @@ distribution, indicating that the difference in cause distributions
 is unlikely under the null hypothesis.
 
 ## Hypothesis Testing
+
+Do severe-weather outages last longer, on average, than outages
+from all other causes combined?
+
+**Null hypothesis:** Outage durations have the same distribution
+for severe-weather outages and outages from other causes.
+
+**Alternative hypothesis:** Severe-weather outages have a higher
+mean duration than outages from other causes.
+
+**Test statistic:** Mean severe-weather duration minus mean
+duration for all other causes, measured in hours. This statistic
+directly measures the difference in average duration, with larger
+positive values support the alternative hypothesis.
+
+**Significance level:** 0.05, chosen as the threshold for rejecting
+the null hypothesis, allowing a 5% Type I error rate under the
+test's assumptions.
+
+I excluded records with missing causes or durations and retained
+recorded zero durations. Severe-weather outages had a mean duration
+of 64.73 hours, compared with 22.44 hours for other causes, giving
+an observed difference of 42.30 hours.
+
+I performed 10,000 permutations, shuffling the severe-weather labels
+while preserving the group sizes. This simulates the null hypothesis
+by treating group labels as interchangeable with respect to duration.
+
+<iframe src="assets/hypothesis-test.html" width="100%" height="550" frameborder="0" title="Permutation test comparing severe-weather and other outage durations"></iframe>
+
+The observed difference of 42.30 hours lies far to the right of
+the permutation distribution, supporting the alternative that
+severe-weather outages have a higher mean duration.
+
+The resulting one-sided **p-value was approximately 0.0001**.
+Since this is below 0.05, I reject the null hypothesis. The results
+provide evidence that severe-weather outages have longer average
+durations than other causes combined among records with observed
+durations. This does not establish causation, and cause-dependent
+missingness may limit how well this conclusion extends to all outages.
+
 ## Framing a Prediction Problem
 ## Baseline Model
 ## Final Model
