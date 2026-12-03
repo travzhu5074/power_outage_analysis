@@ -330,3 +330,25 @@ was limited to the primary metric. Since test results informed
 earlier revisions, this improvement should be interpreted cautiously.
 
 ## Fairness Analysis
+
+For the fairness analysis, I used the following groups and metric:
+
+- **Group X:** Severe-weather outages.  
+- **Group Y:** Outages from all other causes.  
+- **Evaluation metric:** RMSE in minutes.
+
+**Null hypothesis:** The model performs equally well across the
+two groups, and any observed RMSE difference is due to chance.
+
+**Alternative hypothesis:** The model's RMSE differs between
+the two groups.
+
+**Test statistic:** The absolute difference in group RMSE.  
+**Significance level:** 0.05.
+
+Group X had an RMSE of 6,395.74 minutes, compared with 7,149.96
+minutes for Group Y. The absolute difference was 754.22 minutes.
+
+Using 10,000 permutations, the resulting **p-value was 1.0**, meaning that I failed to reject the null hypothesis. There is insufficient evidence
+of an RMSE disparity between these groups, but this does not
+prove that their prediction performance is equal.
