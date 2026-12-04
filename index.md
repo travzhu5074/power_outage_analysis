@@ -176,7 +176,13 @@ The month test did not provide sufficient evidence that duration
 missingness depends on month. However, this does not establish independence
 or rule out the NMAR explanation above.
 
-<iframe src="assets/missingness-cause.html" width="100%" height="550" frameborder="0" title="Permutation test of duration missingness and outage cause"></iframe>
+<iframe 
+  src="assets/missingness-cause.html" 
+  width="100%" 
+  height="550" 
+  frameborder="0" 
+  title="Permutation test of duration missingness and outage cause"
+></iframe>
 
 The observed TVD lies toward the upper end of the permutation
 distribution, indicating that the difference in cause distributions
@@ -211,7 +217,13 @@ I performed 10,000 permutations, shuffling the severe-weather labels
 while preserving the group sizes. This simulates the null hypothesis
 by treating group labels as interchangeable with respect to duration.
 
-<iframe src="assets/hypothesis-test.html" width="100%" height="550" frameborder="0" title="Permutation test comparing severe-weather and other outage durations"></iframe>
+<iframe 
+  src="assets/hypothesis-test.html" 
+  width="100%" 
+  height="550" 
+  frameborder="0" 
+  title="Permutation test comparing severe-weather and other outage durations"
+></iframe>
 
 The observed difference of 42.30 hours lies far to the right of
 the permutation distribution, supporting the alternative that
