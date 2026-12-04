@@ -226,8 +226,7 @@ missingness may limit how well this conclusion extends to all outages.
 
 ## Framing a Prediction Problem
 
-I will look to predict the duration of a major power outage in minutes. This is a regression problem as the response variable, `OUTAGE.DURATION`,
-is numerical. Estimating outage duration could help utilities plan
+For this project, I predicted the duration of a major power outage in minutes. This is a regression problem as the response variable, `OUTAGE.DURATION`, is numerical. Estimating outage duration could help utilities plan
 their response and communicate restoration expectations.
 
 The time of prediction is shortly after an outage is reported and
@@ -344,11 +343,8 @@ two groups, and any observed RMSE difference is due to chance.
 the two groups.
 
 **Test statistic:** The absolute difference in group RMSE.  
-**Significance level:** 0.05.
 
 Group X had an RMSE of 6,395.74 minutes, compared with 7,149.96
 minutes for Group Y. The absolute difference was 754.22 minutes.
 
-Using 10,000 permutations, the resulting **p-value was 1.0**, meaning that I failed to reject the null hypothesis. There is insufficient evidence
-of an RMSE disparity between these groups, but this does not
-prove that their prediction performance is equal.
+Using 10,000 permutations, the resulting **p-value was 1.0**, meaning that I failed to reject the null hypothesis with a significance level of 0.05. There is insufficient evidence of an RMSE disparity between these groups, but this does not prove that their prediction performance is equal.
