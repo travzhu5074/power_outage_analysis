@@ -1,5 +1,3 @@
-# Lights Out!
-
 Observing how outage causes, location, and seasonal patterns relate to outage duration in the United States.
 
 ## Introduction
@@ -83,7 +81,7 @@ to relevant columns.
 
 The histogram shows a large peak at zero or very short recorded
 durations, with another broad concentration at longer durations.
-As the data is very heavily skewed, a log transformation was appropriate in this occasion.
+Given that the data is very heavily skewed, a log transformation was appropriate.
 
 ### Outage Duration by Cause
 
@@ -201,8 +199,7 @@ mean duration than outages from other causes.
 
 **Test statistic:** Mean severe-weather duration minus mean
 duration for all other causes, measured in hours. This statistic
-directly measures the difference in average duration, with larger
-positive values support the alternative hypothesis.
+directly measures the difference in average duration, with larger positive values providing evidence in favor of the alternative hypothesis.
 
 **Significance level:** 0.05, chosen as the threshold for rejecting
 the null hypothesis, allowing a 5% Type I error rate under the
